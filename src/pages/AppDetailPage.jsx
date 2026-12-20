@@ -12,11 +12,11 @@ const PKG_BY_ID = {
 
 export default function AppDetailPage({ app }) {
   const { counts: izzyCounts } = useIzzyStats();
-  const { counts: ghCounts, latestTags } = useGithubStats();
+  const { counts: ghCounts, latestReleases } = useGithubStats();
   const pkg = PKG_BY_ID[app.id];
   const izzy = pkg ? izzyCounts[pkg] : undefined;
   const gh = ghCounts[app.id];
-  const latestTag = latestTags[app.id];
+  const latestRelease = latestReleases[app.id];
   const galleryRef = useRef(null);
   const dragState = useRef({ down: false, startX: 0, scrollLeft: 0 });
 
@@ -163,6 +163,42 @@ export default function AppDetailPage({ app }) {
           ))}
         </div>
       </section>
+
+      {/* What's New (latest GitHub release) */}
+      {latestRelease?.body && (
+        <section className="mt-16 border-t border-[var(--border)] pt-12">
+          <div className="mb-6 flex flex-wrap items-baseline justify-between gap-2">
+            <p className="text-xs uppercase tracking-widest text-[var(--text-muted)]">
+              What&apos;s New &middot; {latestRelease.tag}
+            </p>
+            {latestRelease.publishedAt && (
+              <span className="font-mono-lab text-[11px] text-[var(--text-muted)]">
+                {new Date(latestRelease.publishedAt).toLocaleDateString(undefined, {
+                  year: 'numeric',
+                  month: 'short',
+                  day: 'numeric',
+                })}
+              </span>
+            )}
+          </div>
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
+            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--text-secondary)]">
+              {latestRelease.body.trim()}
+            </pre>
+            {latestRelease.url && (
+              <a
+                href={latestRelease.url}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text-primary)]"
+              >
+                View full release
+                <Icon name="ArrowUpRight" className="h-3.5 w-3.5" />
+              </a>
+            )}
+          </div>
+        </section>
+      )}
 
       {/* Specifications */}
       <section className="mt-16 border-t border-[var(--border)] pt-12">
