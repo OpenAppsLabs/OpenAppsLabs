@@ -260,6 +260,7 @@ export const APPS = [
       ],
     },
   },
+  /*
   {
     id: 'now-playing',
     index: '04',
@@ -311,6 +312,7 @@ export const APPS = [
       },
     ],
   },
+  */
   {
     id: 'open-tab',
     index: '05',
