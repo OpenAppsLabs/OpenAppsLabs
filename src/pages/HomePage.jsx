@@ -76,19 +76,19 @@ export default function HomePage() {
           className="relative flex h-[380px] items-center justify-center sm:h-[440px] lg:col-span-6"
         >
           <motion.img
-            src="/screenshots/5g/1.png"
+            src={`${import.meta.env.BASE_URL}screenshots/5g/1.png`}
             alt="5G screenshot"
             style={{ x: backLeftX, y: backLeftY, rotate: -9 }}
             className="absolute z-10 h-[280px] w-auto object-contain drop-shadow-2xl sm:h-[340px]"
           />
           <motion.img
-            src="/screenshots/coffee/1.png"
+            src={`${import.meta.env.BASE_URL}screenshots/coffee/1.png`}
             alt="Coffee screenshot"
             style={{ x: backRightX, y: backRightY, rotate: 9 }}
             className="absolute z-10 h-[280px] w-auto rounded-[16px] object-contain drop-shadow-2xl sm:h-[340px]"
           />
           <motion.img
-            src="/screenshots/jotter/1.png"
+            src={`${import.meta.env.BASE_URL}screenshots/jotter/1.png`}
             alt="Jotter screenshot"
             style={{ x: frontX, y: frontY }}
             className="relative z-20 h-[310px] w-auto object-contain drop-shadow-2xl sm:h-[380px]"
