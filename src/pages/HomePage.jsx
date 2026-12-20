@@ -181,21 +181,21 @@ export default function HomePage() {
 
         {/* Totals Breakdown */}
         <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-5">
             <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">IzzyOnDroid Total</div>
-            <div className="font-display mt-1 text-2xl font-semibold text-[var(--text-primary)]">
+            <div className="font-display mt-1.5 text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
               {formatDownloads(izzyTotal)}
             </div>
           </div>
-          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-5 py-4">
+          <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-5">
             <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">GitHub Total</div>
-            <div className="font-display mt-1 text-2xl font-semibold text-[var(--text-primary)]">
+            <div className="font-display mt-1.5 text-3xl font-semibold text-[var(--text-primary)] sm:text-4xl">
               {hasGh ? formatDownloads(ghTotal) : '—'}
             </div>
           </div>
-          <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-elevated)] px-5 py-4">
-            <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Combined Total</div>
-            <div className="font-display mt-1 text-2xl font-semibold text-[var(--text-primary)]">
+          <div className="rounded-xl bg-[var(--text-primary)] px-6 py-5 text-[var(--bg)]">
+            <div className="text-[11px] uppercase tracking-wider opacity-70">Combined Total</div>
+            <div className="font-display mt-1.5 text-3xl font-bold sm:text-4xl">
               {formatDownloads(izzyTotal + ghTotal)}
             </div>
           </div>
