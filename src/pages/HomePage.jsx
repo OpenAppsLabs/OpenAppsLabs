@@ -175,7 +175,17 @@ export default function HomePage() {
             {formatDownloads(izzyTotal + ghTotal)}+ downloads and counting.
           </h2>
           <p className="mt-3 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)]">
-            Grateful to everyone who downloaded, shared, starred, or supported these open-source apps.
+            Grateful to everyone who downloaded, shared, starred, or supported these open-source apps. If they saved
+            you a minute today, a star on{' '}
+            <a
+              href="https://github.com/OpenAppsLabs"
+              target="_blank"
+              rel="noreferrer"
+              className="text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text-primary)]"
+            >
+              GitHub
+            </a>{' '}
+            helps others find them.
           </p>
         </div>
 

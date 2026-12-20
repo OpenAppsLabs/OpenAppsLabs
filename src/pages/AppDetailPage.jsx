@@ -275,17 +275,24 @@ export default function AppDetailPage({ app }) {
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
             <ChangelogMarkdown text={latestRelease.body} />
-            {latestRelease.url && (
-              <a
-                href={latestRelease.url}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text-primary)]"
-              >
-                View full release
-                <Icon name="ArrowUpRight" className="h-3.5 w-3.5" />
-              </a>
-            )}
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border)] pt-4">
+              {latestRelease.url ? (
+                <a
+                  href={latestRelease.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text-primary)]"
+                >
+                  View full release
+                  <Icon name="ArrowUpRight" className="h-3.5 w-3.5" />
+                </a>
+              ) : (
+                <span />
+              )}
+              <span className="text-xs text-[var(--text-muted)]">
+                Enjoying {app.name}? Consider starring the repo or sharing it with a friend.
+              </span>
+            </div>
           </div>
         </section>
       )}
