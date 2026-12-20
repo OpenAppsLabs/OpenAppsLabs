@@ -10,6 +10,98 @@ const PKG_BY_ID = {
   coffee: 'com.openappslabs.coffee',
 };
 
+function renderInline(text) {
+  const parts = text.split(/(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} className="font-semibold text-[var(--text-primary)]">
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    if (part.startsWith('`') && part.endsWith('`')) {
+      return (
+        <code
+          key={i}
+          className="font-mono-lab rounded bg-[var(--surface-elevated)] px-1.5 py-0.5 text-[12px] text-[var(--text-primary)]"
+        >
+          {part.slice(1, -1)}
+        </code>
+      );
+    }
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      return (
+        <a
+          key={i}
+          href={linkMatch[2]}
+          target="_blank"
+          rel="noreferrer"
+          className="text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:decoration-[var(--text-primary)]"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
+    return part;
+  });
+}
+
+function ChangelogMarkdown({ text }) {
+  const lines = text.trim().split(/\r?\n/);
+  const blocks = [];
+  let listItems = [];
+
+  const flushList = () => {
+    if (listItems.length > 0) {
+      blocks.push(
+        <ul key={`ul-${blocks.length}`} className="list-disc space-y-1.5 pl-5 text-sm text-[var(--text-secondary)]">
+          {listItems.map((item, i) => (
+            <li key={i}>{renderInline(item)}</li>
+          ))}
+        </ul>
+      );
+      listItems = [];
+    }
+  };
+
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line) {
+      flushList();
+      continue;
+    }
+    if (line.startsWith('### ')) {
+      flushList();
+      blocks.push(
+        <h4 key={`h4-${blocks.length}`} className="pt-2 text-xs font-semibold uppercase tracking-wider text-[var(--text-primary)]">
+          {renderInline(line.slice(4))}
+        </h4>
+      );
+    } else if (line.startsWith('## ') || line.startsWith('# ')) {
+      flushList();
+      blocks.push(
+        <h3 key={`h3-${blocks.length}`} className="pt-2 text-sm font-semibold text-[var(--text-primary)]">
+          {renderInline(line.replace(/^#+\s+/, ''))}
+        </h3>
+      );
+    } else if (/^[-*]\s+/.test(line)) {
+      listItems.push(line.replace(/^[-*]\s+/, ''));
+    } else {
+      flushList();
+      blocks.push(
+        <p key={`p-${blocks.length}`} className="text-sm leading-relaxed text-[var(--text-secondary)]">
+          {renderInline(line)}
+        </p>
+      );
+    }
+  }
+  flushList();
+
+  return <div className="space-y-2.5">{blocks}</div>;
+}
+
 export default function AppDetailPage({ app }) {
   const { counts: izzyCounts } = useIzzyStats();
   const { counts: ghCounts, latestReleases } = useGithubStats();
@@ -182,9 +274,7 @@ export default function AppDetailPage({ app }) {
             )}
           </div>
           <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6">
-            <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-[var(--text-secondary)]">
-              {latestRelease.body.trim()}
-            </pre>
+            <ChangelogMarkdown text={latestRelease.body} />
             {latestRelease.url && (
               <a
                 href={latestRelease.url}

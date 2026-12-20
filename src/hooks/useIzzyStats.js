@@ -1,4 +1,6 @@
-const COUNTS = {
+import { useEffect, useState } from 'react';
+
+const FALLBACK_COUNTS = {
   'com.openappslabs.fiveg': 22200,
   'com.openappslabs.jotter': 14500,
   'com.openappslabs.coffee': 13700,
@@ -12,10 +14,31 @@ export function formatDownloads(n) {
 }
 
 export default function useIzzyStats() {
-  const total =
-    COUNTS['com.openappslabs.fiveg'] +
-    COUNTS['com.openappslabs.jotter'] +
-    COUNTS['com.openappslabs.coffee'];
+  const [counts, setCounts] = useState(FALLBACK_COUNTS);
 
-  return { counts: COUNTS, total, isLive: false };
+  useEffect(() => {
+    let active = true;
+    fetch(`${import.meta.env.BASE_URL}izzy-stats.json`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data || typeof data !== 'object') return;
+        const next = { ...FALLBACK_COUNTS };
+        for (const pkg of Object.keys(FALLBACK_COUNTS)) {
+          const val = Number(data[pkg]);
+          if (Number.isFinite(val) && val > 0) next[pkg] = val;
+        }
+        setCounts(next);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const total =
+    counts['com.openappslabs.fiveg'] +
+    counts['com.openappslabs.jotter'] +
+    counts['com.openappslabs.coffee'];
+
+  return { counts, total };
 }
