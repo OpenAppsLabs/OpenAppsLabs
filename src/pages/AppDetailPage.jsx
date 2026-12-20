@@ -153,26 +153,26 @@ export default function AppDetailPage({ app }) {
         <div className="md:col-span-5">
           <p className="text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">{app.tagline}</p>
           <div className="mt-6 flex flex-wrap gap-3">
-            <a
-              href={app.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-xs font-medium text-[var(--bg)] transition hover:opacity-90"
-            >
-              <Icon name="Github" className="h-4 w-4" />
-              GitHub
-            </a>
             {app.apkUrl && (
               <a
                 href={app.apkUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-6 py-2.5 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--surface-elevated)]"
+                className="inline-flex items-center gap-2 rounded-full bg-[var(--text-primary)] px-6 py-2.5 text-xs font-medium text-[var(--bg)] transition hover:opacity-90"
               >
                 <Icon name="Download" className="h-4 w-4" />
                 Direct APK
               </a>
             )}
+            <a
+              href={app.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] px-6 py-2.5 text-xs font-medium text-[var(--text-primary)] transition hover:bg-[var(--surface-elevated)]"
+            >
+              <Icon name="Github" className="h-4 w-4" />
+              GitHub
+            </a>
           </div>
         </div>
       </section>
