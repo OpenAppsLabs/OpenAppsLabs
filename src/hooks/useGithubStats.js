@@ -6,7 +6,7 @@ const REPOS = {
   coffee: 'OpenAppsLabs/Coffee',
 };
 
-const CACHE_KEY = 'oal-gh-stats-v2';
+const CACHE_KEY = 'oal-gh-stats-v3';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24 hours (daily)
 
 function readCache() {
@@ -26,6 +26,7 @@ export default function useGithubStats() {
   const [counts, setCounts] = useState(() => cached?.counts || {});
   const [latestTags, setLatestTags] = useState(() => cached?.latestTags || {});
   const [latestReleases, setLatestReleases] = useState(() => cached?.latestReleases || {});
+  const [stars, setStars] = useState(() => cached?.stars || {});
 
   useEffect(() => {
     const fresh = cached && Date.now() - (cached.timestamp || 0) < CACHE_TTL_MS;
@@ -36,15 +37,19 @@ export default function useGithubStats() {
     Promise.all(
       Object.entries(REPOS).map(async ([id, repo]) => {
         try {
-          const res = await fetch(`https://api.github.com/repos/${repo}/releases`);
-          if (!res.ok) return [id, null, null, null];
-          const releases = await res.json();
-          if (!Array.isArray(releases)) return [id, null, null, null];
-          const sum = releases.reduce(
-            (acc, rel) => acc + (rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
-            0
-          );
-          const first = releases[0];
+          const [relRes, repoRes] = await Promise.all([
+            fetch(`https://api.github.com/repos/${repo}/releases`),
+            fetch(`https://api.github.com/repos/${repo}`),
+          ]);
+          const releases = relRes.ok ? await relRes.json() : null;
+          const repoData = repoRes.ok ? await repoRes.json() : null;
+          const sum = Array.isArray(releases)
+            ? releases.reduce(
+                (acc, rel) => acc + (rel.assets || []).reduce((s, a) => s + (a.download_count || 0), 0),
+                0
+              )
+            : null;
+          const first = Array.isArray(releases) ? releases[0] : null;
           const tag = first?.tag_name || null;
           const release = first
             ? {
@@ -54,9 +59,10 @@ export default function useGithubStats() {
                 url: first.html_url || '',
               }
             : null;
-          return [id, sum, tag, release];
+          const starCount = typeof repoData?.stargazers_count === 'number' ? repoData.stargazers_count : null;
+          return [id, sum, tag, release, starCount];
         } catch {
-          return [id, null, null, null];
+          return [id, null, null, null, null];
         }
       })
     ).then((entries) => {
@@ -64,19 +70,22 @@ export default function useGithubStats() {
       const nextCounts = { ...(cached?.counts || {}) };
       const nextTags = { ...(cached?.latestTags || {}) };
       const nextReleases = { ...(cached?.latestReleases || {}) };
+      const nextStars = { ...(cached?.stars || {}) };
       let updated = false;
-      for (const [id, sum, tag, release] of entries) {
+      for (const [id, sum, tag, release, starCount] of entries) {
         if (sum !== null) {
           nextCounts[id] = sum;
           updated = true;
         }
         if (tag) nextTags[id] = tag;
         if (release) nextReleases[id] = release;
+        if (starCount !== null) nextStars[id] = starCount;
       }
       if (updated) {
         setCounts(nextCounts);
         setLatestTags(nextTags);
         setLatestReleases(nextReleases);
+        setStars(nextStars);
         try {
           localStorage.setItem(
             CACHE_KEY,
@@ -84,6 +93,7 @@ export default function useGithubStats() {
               counts: nextCounts,
               latestTags: nextTags,
               latestReleases: nextReleases,
+              stars: nextStars,
               timestamp: Date.now(),
             })
           );
@@ -101,5 +111,5 @@ export default function useGithubStats() {
   const total = Object.values(counts).reduce((a, b) => a + b, 0);
   const hasAny = Object.keys(counts).length > 0;
 
-  return { counts, latestTags, latestReleases, total, hasAny };
+  return { counts, latestTags, latestReleases, stars, total, hasAny };
 }

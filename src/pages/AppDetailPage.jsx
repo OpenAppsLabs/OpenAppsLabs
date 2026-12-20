@@ -104,10 +104,11 @@ function ChangelogMarkdown({ text }) {
 
 export default function AppDetailPage({ app }) {
   const { counts: izzyCounts } = useIzzyStats();
-  const { counts: ghCounts, latestReleases } = useGithubStats();
+  const { counts: ghCounts, latestReleases, stars } = useGithubStats();
   const pkg = PKG_BY_ID[app.id];
   const izzy = pkg ? izzyCounts[pkg] : undefined;
   const gh = ghCounts[app.id];
+  const starCount = stars[app.id];
   const latestRelease = latestReleases[app.id];
   const galleryRef = useRef(null);
   const dragState = useRef({ down: false, startX: 0, scrollLeft: 0 });
@@ -177,9 +178,9 @@ export default function AppDetailPage({ app }) {
         </div>
       </section>
 
-      {/* Live Downloads */}
-      {(izzy !== undefined || gh !== undefined) && (
-        <section className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {/* Live Downloads + Stars */}
+      {(izzy !== undefined || gh !== undefined || starCount !== undefined) && (
+        <section className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {izzy !== undefined && (
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-5">
               <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">IzzyOnDroid Downloads</div>
@@ -195,6 +196,25 @@ export default function AppDetailPage({ app }) {
                 {formatDownloads(gh)}
               </div>
             </div>
+          )}
+          {starCount !== undefined && (
+            <a
+              href={app.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="group rounded-xl border border-[var(--border)] bg-[var(--surface)] px-6 py-5 transition hover:border-[var(--border-strong)]"
+            >
+              <div className="flex items-center justify-between text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                <span>GitHub Stars</span>
+                <Icon
+                  name="ArrowUpRight"
+                  className="h-3.5 w-3.5 transition group-hover:text-[var(--text-primary)]"
+                />
+              </div>
+              <div className="font-display mt-1 text-3xl font-semibold text-[var(--text-primary)]">
+                {formatDownloads(starCount)}
+              </div>
+            </a>
           )}
         </section>
       )}
