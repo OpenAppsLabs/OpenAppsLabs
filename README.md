@@ -8,6 +8,7 @@ Please expect delays on all my app updates
 
 | Project                                              | Description                                 |
 | ---------------------------------------------------- | ------------------------------------------- |
+| **[Warp](https://github.com/OpenAppsLabs/Warp)**     | I hope y'all show the same love as my other apps |
 | **[Jotter](https://github.com/OpenAppsLabs/Jotter)** | Jotter - Not Just Another Notes App.        |
 | **[5G](https://github.com/OpenAppsLabs/5G)**         | 5G - Network Mode Switcher & Force NR Only. |
 | **[Coffee](https://github.com/OpenAppsLabs/Coffee)** | Coffee - Keep Your Screen Awake.            |
