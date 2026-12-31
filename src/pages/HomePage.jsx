@@ -140,8 +140,8 @@ export default function HomePage() {
           </div>
 
           {/* Right: Live Preview Stage */}
-          <div className="flex flex-col border-t border-[var(--border)] lg:col-span-7 lg:border-t-0">
-            <div className="flex flex-1 flex-col items-center justify-center p-8 lg:p-10">
+          <div className="flex h-[320px] flex-col border-t border-[var(--border)] sm:h-[380px] lg:col-span-7 lg:h-[400px] lg:border-t-0">
+            <div className="flex h-full w-full items-center justify-center p-8 lg:p-10">
               <AnimatePresence mode="wait">
                 <motion.div
                   key={selectedApp.id}
@@ -149,13 +149,13 @@ export default function HomePage() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.2 }}
-                  className="flex w-full flex-1 flex-col items-center justify-center"
+                  className="flex h-full w-full items-center justify-center"
                 >
                   {selectedApp.heroImage || selectedApp.screenshots?.length ? (
                     <img
                       src={selectedApp.heroImage || selectedApp.screenshots[0]}
                       alt={`${selectedApp.name} preview`}
-                      className="max-h-[420px] w-auto rounded-[8px] object-contain drop-shadow-2xl"
+                      className="max-h-full max-w-full rounded-[8px] object-contain drop-shadow-2xl"
                     />
                   ) : (
                     <AppPreview id={selectedApp.id} />
