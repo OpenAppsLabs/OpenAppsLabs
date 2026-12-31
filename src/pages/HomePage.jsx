@@ -100,7 +100,7 @@ export default function HomePage() {
       <section id="projects" className="flex min-h-[calc(100vh-3.5rem)] scroll-mt-14 flex-col justify-center py-12">
         <div className="grid grid-cols-1 overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] lg:grid-cols-12">
           {/* Left: App selector list */}
-          <div className="divide-y divide-[var(--border)] lg:col-span-5 lg:border-r lg:border-[var(--border)]">
+          <div className="flex flex-col divide-y divide-[var(--border)] lg:col-span-5 lg:border-r lg:border-[var(--border)]">
             {APPS.map((app) => {
               const active = app.id === selectedId;
               return (
@@ -109,7 +109,7 @@ export default function HomePage() {
                   to={app.route}
                   onMouseEnter={() => setSelectedId(app.id)}
                   onFocus={() => setSelectedId(app.id)}
-                  className={`flex w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left transition ${
+                  className={`flex flex-1 w-full cursor-pointer items-center justify-between gap-4 px-6 py-5 text-left transition ${
                     active ? 'bg-[var(--surface-elevated)]' : 'hover:bg-[var(--surface-elevated)]/50'
                   }`}
                 >
@@ -140,29 +140,27 @@ export default function HomePage() {
           </div>
 
           {/* Right: Live Preview Stage */}
-          <div className="flex h-[320px] flex-col border-t border-[var(--border)] sm:h-[380px] lg:col-span-7 lg:h-[400px] lg:border-t-0">
-            <div className="flex h-full w-full items-center justify-center p-8 lg:p-10">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={selectedApp.id}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  transition={{ duration: 0.2 }}
-                  className="flex h-full w-full items-center justify-center"
-                >
-                  {selectedApp.heroImage || selectedApp.screenshots?.length ? (
-                    <img
-                      src={selectedApp.heroImage || selectedApp.screenshots[0]}
-                      alt={`${selectedApp.name} preview`}
-                      className="max-h-full max-w-full rounded-[8px] object-contain drop-shadow-2xl"
-                    />
-                  ) : (
-                    <AppPreview id={selectedApp.id} />
-                  )}
-                </motion.div>
-              </AnimatePresence>
-            </div>
+          <div className="flex items-center justify-center border-t border-[var(--border)] p-8 lg:col-span-7 lg:border-t-0 lg:p-10">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={selectedApp.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
+                className="flex aspect-[16/9] w-full items-center justify-center"
+              >
+                {selectedApp.heroImage || selectedApp.screenshots?.length ? (
+                  <img
+                    src={selectedApp.heroImage || selectedApp.screenshots[0]}
+                    alt={`${selectedApp.name} preview`}
+                    className="max-h-full max-w-full rounded-[8px] object-contain drop-shadow-2xl"
+                  />
+                ) : (
+                  <AppPreview id={selectedApp.id} />
+                )}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </section>
