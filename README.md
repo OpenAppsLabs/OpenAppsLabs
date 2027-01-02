@@ -1,8 +1,12 @@
-# Hi there
+# Hey, I'm Rajat. I build cool stuff, I guess.
 
-I build **open-source apps and some more stuff**.
-Not really native android developer but just building whatever solves my daily issues and stuff. 
-Please expect delays on all my app updates
+I started building stuff because most apps out there are fugly, bloated with ads and trackers, and I'm not paying monthly for basic shi*. Half the time I just want one simple app that works without begging me to sign up or upgrade to Pro.
+
+So whenever something annoys me enough and I can't find a decent option, I just build it myself. It's all free, open source, and maintained solo whenever I feel like opening my laptop - so updates can be slow, no promises, just clean apps that don't screw you over.
+
+And I'll probably slow down if nobody actually cares about the work - otherwise I'm just wasting time, burning tokens, CPU, and shi* for nothing.
+
+If these apps saved you a minute today, a star on GitHub helps others find them.
 
 ## 📂 Projects
 
