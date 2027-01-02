@@ -46,7 +46,7 @@ export default function HomePage() {
             <span className="text-[var(--text-secondary)]">for quiet utility.</span>
           </h1>
           <p className="mt-6 max-w-md text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Open-source Android apps and lightweight tools by Rajat. Zero ads, zero tracking, zero subscriptions.
+            Hey, I&apos;m Rajat. I build cool stuff, I guess.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
