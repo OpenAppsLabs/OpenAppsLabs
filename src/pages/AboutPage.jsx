@@ -42,11 +42,20 @@ export default function AboutPage() {
 
       <section className="mt-16 border-t border-[var(--border)] pt-12">
         <p className="mb-6 text-xs uppercase tracking-widest text-[var(--text-muted)]">About Me</p>
-        <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
+        <div className="space-y-4 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
           <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            I started building stuff because apps out there are so fugly, full of ads and trackers, and I don&apos;t
-            want to pay for shi*. I build random stuff whenever something annoys me enough and I can&apos;t find
-            anything I actually like using, so I end up making something that solves my daily issues.
+            I started building stuff because most apps out there are fugly, bloated with ads and trackers, and I&apos;m
+            not paying monthly for basic shit. Half the time I just want one simple app that works without begging me
+            to sign up or upgrade to Pro.
+          </p>
+          <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            So whenever something annoys me enough and I can&apos;t find a decent option, I just build it myself.
+            It&apos;s all free, open source, and maintained solo whenever I feel like opening my laptop - so updates
+            can be slow, no promises, just clean apps that don&apos;t screw you over.
+          </p>
+          <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+            And I&apos;ll probably slow down if nobody actually cares about the work - otherwise I&apos;m just
+            wasting time, burning tokens, CPU, and shit for nothing.
           </p>
         </div>
       </section>
