@@ -44,8 +44,9 @@ export default function AboutPage() {
         <p className="mb-6 text-xs uppercase tracking-widest text-[var(--text-muted)]">About Me</p>
         <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-6 sm:p-8">
           <p className="max-w-3xl text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            I started building apps because I just wanted things that actually work — free, no ads, and safe to use.
-            Everything here is open source and built solo, so updates happen whenever I get time.
+            I started building stuff because apps out there are so fugly, full of ads and trackers, and I don&apos;t
+            want to pay for shi*. I build random stuff whenever something annoys me enough and I can&apos;t find
+            anything I actually like using, so I end up making something that solves my daily issues.
           </p>
         </div>
       </section>
